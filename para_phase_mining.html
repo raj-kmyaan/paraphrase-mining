@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>! pip install tf-keras</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Requirement already satisfied: tf-keras in /usr/local/lib/python3.12/dist-packages (2.20.0)
+Requirement already satisfied: tensorflow&lt;2.21,&gt;=2.20 in /usr/local/lib/python3.12/dist-packages (from tf-keras) (2.20.0)
+Requirement already satisfied: absl-py&gt;=1.0.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (1.4.0)
+Requirement already satisfied: astunparse&gt;=1.6.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (1.6.3)
+Requirement already satisfied: flatbuffers&gt;=24.3.25 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (25.12.19)
+Requirement already satisfied: gast!=0.5.0,!=0.5.1,!=0.5.2,&gt;=0.2.1 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.7.0)
+Requirement already satisfied: google_pasta&gt;=0.1.1 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.2.0)
+Requirement already satisfied: libclang&gt;=13.0.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (18.1.1)
+Requirement already satisfied: opt_einsum&gt;=2.3.2 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.4.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (26.2)
+Requirement already satisfied: protobuf&gt;=5.28.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (5.29.6)
+Requirement already satisfied: requests&lt;3,&gt;=2.21.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.32.4)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (75.2.0)
+Requirement already satisfied: six&gt;=1.12.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (1.17.0)
+Requirement already satisfied: termcolor&gt;=1.1.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.3.0)
+Requirement already satisfied: typing_extensions&gt;=3.6.6 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (4.15.0)
+Requirement already satisfied: wrapt&gt;=1.11.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.2.2)
+Requirement already satisfied: grpcio&lt;2.0,&gt;=1.24.3 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (1.81.1)
+Requirement already satisfied: tensorboard~=2.20.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.20.0)
+Requirement already satisfied: keras&gt;=3.10.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.13.2)
+Requirement already satisfied: numpy&gt;=1.26.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.0.2)
+Requirement already satisfied: h5py&gt;=3.11.0 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.16.0)
+Requirement already satisfied: ml_dtypes&lt;1.0.0,&gt;=0.5.1 in /usr/local/lib/python3.12/dist-packages (from tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.5.4)
+Requirement already satisfied: wheel&lt;1.0,&gt;=0.23.0 in /usr/local/lib/python3.12/dist-packages (from astunparse&gt;=1.6.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.47.0)
+Requirement already satisfied: rich in /usr/local/lib/python3.12/dist-packages (from keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (13.9.4)
+Requirement already satisfied: namex in /usr/local/lib/python3.12/dist-packages (from keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.1.0)
+Requirement already satisfied: optree in /usr/local/lib/python3.12/dist-packages (from keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.19.1)
+Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.4.7)
+Requirement already satisfied: idna&lt;4,&gt;=2.5 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.18)
+Requirement already satisfied: urllib3&lt;3,&gt;=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.5.0)
+Requirement already satisfied: certifi&gt;=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests&lt;3,&gt;=2.21.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2026.6.17)
+Requirement already satisfied: markdown&gt;=2.6.8 in /usr/local/lib/python3.12/dist-packages (from tensorboard~=2.20.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.10.2)
+Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from tensorboard~=2.20.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (11.3.0)
+Requirement already satisfied: tensorboard-data-server&lt;0.8.0,&gt;=0.7.0 in /usr/local/lib/python3.12/dist-packages (from tensorboard~=2.20.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.7.2)
+Requirement already satisfied: werkzeug&gt;=1.0.1 in /usr/local/lib/python3.12/dist-packages (from tensorboard~=2.20.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.1.8)
+Requirement already satisfied: markupsafe&gt;=2.1.1 in /usr/local/lib/python3.12/dist-packages (from werkzeug&gt;=1.0.1-&gt;tensorboard~=2.20.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (3.0.3)
+Requirement already satisfied: markdown-it-py&gt;=2.2.0 in /usr/local/lib/python3.12/dist-packages (from rich-&gt;keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (4.2.0)
+Requirement already satisfied: pygments&lt;3.0.0,&gt;=2.13.0 in /usr/local/lib/python3.12/dist-packages (from rich-&gt;keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (2.20.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.12/dist-packages (from markdown-it-py&gt;=2.2.0-&gt;rich-&gt;keras&gt;=3.10.0-&gt;tensorflow&lt;2.21,&gt;=2.20-&gt;tf-keras) (0.1.2)
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from sentence_transformers import SentenceTransformer,util
+from sentence_transformers.util import paraphrase_mining
+model = SentenceTransformer('all-miniLM-L6-v2')</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>Loading weights:   0%|          | 0/103 [00:00&lt;?, ?it/s]</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [8]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>s1 = 'this is on the mat'
+s2 = "A cat is setting on the mat "
+emb1 = model.encode(s1)
+emb2 = model.encode(s2)
+sim_score = util.cos_sim(emb1, emb2)
+print(sim_score)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">tensor([[0.5590]])
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>sentences = [
+    "The cat sits outside",
+    "A man is playing guitar",
+    "I love pasta",
+    "The new movie is awesome",
+    "The cat plays in the garden",
+    "A woman watches TV",
+    "The new movie is so great",
+    "Do you like pizza?",
+    "She enjoys reading books",
+    "He is walking his dog",
+    "The weather is nice today",
+    "Let's go to the beach",
+    "I need a cup of coffee",
+    "They are planning a trip",
+    "She cooks delicious meals",
+    "I am learning to play the piano",
+    "He works at a tech company",
+    "This book is very interesting",
+    "The sun is shining brightly",
+    "It's raining outside",
+    "The children are playing soccer",
+    "He is fixing the car",
+    "She writes beautiful poetry",
+    "The flowers are blooming",
+    "I enjoy hiking in the mountains",
+    "He is swimming in the pool",
+    "We are watching a comedy show",
+    "The dog is barking loudly",
+    "She is painting a landscape",
+    "He likes to play video games",
+    "I am studying for my exams",
+    "They are building a new house",
+    "The coffee shop is busy",
+    "He listens to classical music",
+    "She is designing a website",
+    "I bought a new laptop",
+    "They are baking cookies",
+    "The bird sings in the morning",
+    "He loves going to concerts",
+    "She practices yoga every day",
+    "The phone is ringing",
+    "I need to finish this project",
+    "The restaurant has great food",
+    "He collects rare coins",
+    "She enjoys watching documentaries",
+    "They are exploring the city",
+    "The laptop is charging",
+    "He is training for a marathon",
+    "I meditate every morning",
+    "The bakery sells fresh bread",
+    "She is learning French"
+]</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>paraphrase = paraphrase_mining(model, sentences)
+paraphrase[:20]</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt">Out[15]:</div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>[[0.8939038515090942, 3, 6],
+ [0.6787886619567871, 0, 4],
+ [0.6313821077346802, 8, 44],
+ [0.5843963623046875, 13, 45],
+ [0.5794311761856079, 33, 38],
+ [0.5284280180931091, 12, 32],
+ [0.5188640356063843, 29, 38],
+ [0.5187947750091553, 35, 46],
+ [0.5095502138137817, 2, 7],
+ [0.5038483142852783, 8, 50],
+ [0.5013786554336548, 14, 42],
+ [0.48317253589630127, 29, 33],
+ [0.4814086854457855, 15, 30],
+ [0.478863000869751, 22, 28],
+ [0.4751392900943756, 10, 18],
+ [0.4729399085044861, 5, 44],
+ [0.47274249792099, 14, 22],
+ [0.4725485146045685, 28, 34],
+ [0.46822240948677063, 36, 49],
+ [0.4525766968727112, 8, 22]]</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [18]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>for i in paraphrase[0:20]:
+  score,i,j = i
+  print("{} \t\t\t\t {} \t\t\t score  : {:.4f}".format(sentences[i],sentences[j],score))
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">The new movie is awesome 				 The new movie is so great 			 score  : 0.8939
+The cat sits outside 				 The cat plays in the garden 			 score  : 0.6788
+She enjoys reading books 				 She enjoys watching documentaries 			 score  : 0.6314
+They are planning a trip 				 They are exploring the city 			 score  : 0.5844
+He listens to classical music 				 He loves going to concerts 			 score  : 0.5794
+I need a cup of coffee 				 The coffee shop is busy 			 score  : 0.5284
+He likes to play video games 				 He loves going to concerts 			 score  : 0.5189
+I bought a new laptop 				 The laptop is charging 			 score  : 0.5188
+I love pasta 				 Do you like pizza? 			 score  : 0.5096
+She enjoys reading books 				 She is learning French 			 score  : 0.5038
+She cooks delicious meals 				 The restaurant has great food 			 score  : 0.5014
+He likes to play video games 				 He listens to classical music 			 score  : 0.4832
+I am learning to play the piano 				 I am studying for my exams 			 score  : 0.4814
+She writes beautiful poetry 				 She is painting a landscape 			 score  : 0.4789
+The weather is nice today 				 The sun is shining brightly 			 score  : 0.4751
+A woman watches TV 				 She enjoys watching documentaries 			 score  : 0.4729
+She cooks delicious meals 				 She writes beautiful poetry 			 score  : 0.4727
+She is painting a landscape 				 She is designing a website 			 score  : 0.4725
+They are baking cookies 				 The bakery sells fresh bread 			 score  : 0.4682
+She enjoys reading books 				 She writes beautiful poetry 			 score  : 0.4526
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [19]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>model = SentenceTransformer("distiluse-base-multilingual-cased-v1")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>modules.json:   0%|          | 0.00/341 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>config_sentence_transformers.json:   0%|          | 0.00/122 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>README.md:   0%|          | 0.00/2.24k [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>sentence_bert_config.json:   0%|          | 0.00/53.0 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>config.json:   0%|          | 0.00/556 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>model.safetensors:   0%|          | 0.00/539M [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>Loading weights:   0%|          | 0/100 [00:00&lt;?, ?it/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>tokenizer_config.json:   0%|          | 0.00/452 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>vocab.txt:   0%|          | 0.00/996k [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>tokenizer.json:   0%|          | 0.00/1.96M [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>special_tokens_map.json:   0%|          | 0.00/112 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>config.json:   0%|          | 0.00/190 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>config.json:   0%|          | 0.00/114 [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>2_Dense/model.safetensors:   0%|          | 0.00/1.58M [00:00&lt;?, ?B/s]</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [21]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>corpus1 = ['The stocl market saw a big drop',
+          'Share decline sharply due to economic news',
+          'MOney gets monet in stock',
+          'Itr may rain today']
+corpus_emb = model.encode(corpus1)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [25]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Compute pairwise cosine similarity
+cos_similarity = util.pytorch_cos_sim(corpus_emb, corpus_emb)
+avg_sim = cos_similarity.mean(dim=1)
+outlier_index = avg_sim.argmin().item()
+outlier_index
+print(f"Outlier sentence : {corpus1[outlier_index]} (AVG Similarity :{avg_sim[outlier_index]})")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Outlier sentence : Itr may rain today (AVG Similarity :0.3847203850746155)
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"> Find paraphrases in the custom sentence set</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [26]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>custom_sentences = [
+    "The dog barks loudly at the mailman.",
+    "A canine makes loud noises when the postman approaches.",
+    "The cat is sleeping on the couch.",
+    "The feline is resting on the sofa.",
+    "Birds sing in the morning."
+]
+
+# Find paraphrases in the custom sentence set
+custom_paraphrases = paraphrase_mining(model, custom_sentences)
+
+print("Top paraphrases in custom sentences:")
+for score, i, j in custom_paraphrases[0:5]: # Display top 5
+    print(f"Sentence 1: '{custom_sentences[i]}'\nSentence 2: '{custom_sentences[j]}'\nScore: {score:.4f}\n")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Top paraphrases in custom sentences:
+Sentence 1: 'The cat is sleeping on the couch.'
+Sentence 2: 'The feline is resting on the sofa.'
+Score: 0.8270
+
+Sentence 1: 'The dog barks loudly at the mailman.'
+Sentence 2: 'A canine makes loud noises when the postman approaches.'
+Score: 0.7743
+
+Sentence 1: 'The dog barks loudly at the mailman.'
+Sentence 2: 'Birds sing in the morning.'
+Score: 0.2646
+
+Sentence 1: 'The cat is sleeping on the couch.'
+Sentence 2: 'Birds sing in the morning.'
+Score: 0.2600
+
+Sentence 1: 'The dog barks loudly at the mailman.'
+Sentence 2: 'The feline is resting on the sofa.'
+Score: 0.2204
+
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><br>Compute cosine similarity between sentence_a and sentence_b</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [27]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>
+sentence_a = "I enjoy hiking in the mountains."
+sentence_b = "Mountain trekking is a favorite pastime of mine."
+sentence_c = "I prefer to stay home and read."
+
+# Encode the sentences
+emb_a = model.encode(sentence_a)
+emb_b = model.encode(sentence_b)
+emb_c = model.encode(sentence_c)
+
+# Compute cosine similarity between sentence_a and sentence_b
+sim_ab = util.pytorch_cos_sim(emb_a, emb_b)
+print(f"Similarity between '{sentence_a}' and '{sentence_b}': {sim_ab.item():.4f}")
+
+# Compute cosine similarity between sentence_a and sentence_c
+sim_ac = util.pytorch_cos_sim(emb_a, emb_c)
+print(f"Similarity between '{sentence_a}' and '{sentence_c}': {sim_ac.item():.4f}")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Similarity between 'I enjoy hiking in the mountains.' and 'Mountain trekking is a favorite pastime of mine.': 0.7770
+Similarity between 'I enjoy hiking in the mountains.' and 'I prefer to stay home and read.': 0.2634
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre></pre></div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
